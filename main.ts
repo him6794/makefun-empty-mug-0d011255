@@ -1,10 +1,15 @@
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-// One text message from an empty desk mug at 3 PM, begging its owner for an afternoon
-// refill. The gate asks for at most 160 characters.
-const LINE =
-  '3 PM check-in: I am empty, still warm, and have stared at the coffee pot for 40 minutes. Please refill me. One cup before the meeting — I do not ask for much.';
+// 3 PM empty-mug text message asking for an afternoon refill (<= 160 chars).
+const message =
+  "3 PM. Quit fake-sipping me on Zoom—I've been dry since lunch. Walk me to the pot now, or next time you tilt me I'm going to echo.";
+
+const trimmed = message.trim();
+if (trimmed.length < 1 || trimmed.length > 160) {
+  throw new Error(`entry.txt length ${trimmed.length} must be within 1..160 characters`);
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 mkdirSync(outDir, { recursive: true });
-writeFileSync(outDir + '/entry.txt', LINE + '\n');
+writeFileSync(join(outDir, 'entry.txt'), `${trimmed}\n`, 'utf8');
